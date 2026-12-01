@@ -1,6 +1,5 @@
 # milon-crates
 
-[![CI](https://github.com/MilonLabs/milon-crates/actions/workflows/ci.yml/badge.svg)](https://github.com/MilonLabs/milon-crates/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MSRV](https://img.shields.io/badge/MSRV-1.89.0-informational.svg)](Cargo.toml)
 
