@@ -1,9 +1,9 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/crypto",
-    "crates/keyless",
-    "crates/wallet",
+    "crypto",
+    "keyless",
+    "wallet",
 ]
 
 [workspace.package]
@@ -17,8 +17,8 @@ rust-version = "1.89.0"
 
 [workspace.dependencies]
 # Workspace crates
-milon_crypto = { path = "crates/crypto" }
-milon_keyless = { path = "crates/keyless" }
+milon_crypto = { path = "crypto" }
+milon_keyless = { path = "keyless" }
 
 # Cryptography & hashing
 ark-bn254 = "0.5"

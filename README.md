@@ -9,9 +9,9 @@ Shared Rust libraries for [Milon](https://www.milonlabs.com), providing core cry
 
 | Crate | Path | Description |
 | --- | --- | --- |
-| [`milon_crypto`](crates/crypto) | `crates/crypto` | Keys, signatures, on-chain addresses, domain-separated BLAKE3 hashing, BLS12-381 aggregation, and post-quantum FN-DSA-512 primitives |
-| [`milon_keyless`](crates/keyless) | `crates/keyless` | Deterministic MIP-29 Keyless identity derivations (BN254 Poseidon address seed, audience hash, nonce commitment, and session ID) |
-| [`milon_wallet`](crates/wallet) | `crates/wallet` | BIP39 mnemonics, SLIP-0010 Ed25519 HD derivation, and deterministic HKDF-based FN-DSA-512 key derivation |
+| [`milon_crypto`](crypto) | `crypto` | Keys, signatures, on-chain addresses, domain-separated BLAKE3 hashing, BLS12-381 aggregation, and post-quantum FN-DSA-512 primitives |
+| [`milon_keyless`](keyless) | `keyless` | Deterministic MIP-29 Keyless identity derivations (BN254 Poseidon address seed, audience hash, nonce commitment, and session ID) |
+| [`milon_wallet`](wallet) | `wallet` | BIP39 mnemonics, SLIP-0010 Ed25519 HD derivation, and deterministic HKDF-based FN-DSA-512 key derivation |
 
 ### Dependency Architecture
 
