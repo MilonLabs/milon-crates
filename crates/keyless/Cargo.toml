@@ -1,0 +1,21 @@
+[package]
+name = "milon_keyless"
+version = "0.1.0"
+authors = { workspace = true }
+edition = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+publish = { workspace = true }
+repository = { workspace = true }
+rust-version = { workspace = true }
+description = "Keyless identity derivation primitives (MIP-29) for Milon using BN254 Poseidon"
+readme = "README.md"
+
+[dependencies]
+ark-bn254 = { workspace = true }
+ark-ff = { workspace = true }
+light-poseidon = { workspace = true }
+milon_crypto = { workspace = true }
+
+[lints]
+workspace = true

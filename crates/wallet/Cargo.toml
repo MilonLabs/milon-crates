@@ -1,0 +1,27 @@
+[package]
+name = "milon_wallet"
+version = "0.1.0"
+authors = { workspace = true }
+edition = { workspace = true }
+homepage = { workspace = true }
+license = { workspace = true }
+publish = { workspace = true }
+repository = { workspace = true }
+rust-version = { workspace = true }
+description = "BIP39 mnemonic and deterministic HD key derivation for Milon wallets"
+readme = "README.md"
+
+[dependencies]
+bip39 = { workspace = true, features = ["zeroize"] }
+hkdf = { workspace = true }
+milon_crypto = { workspace = true }
+milon_keyless = { workspace = true }
+near-slip10 = { workspace = true }
+rand = { workspace = true }
+rand_core = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+zeroize = { workspace = true }
+
+[lints]
+workspace = true
