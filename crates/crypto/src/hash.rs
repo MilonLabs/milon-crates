@@ -121,8 +121,9 @@ fn hash_four_blocks<const N: usize>(
             CHUNK_END | ROOT,
         );
         let mut out = [0u8; 32];
-        for (word, dest) in cv.iter().zip(out.chunks_exact_mut(4)) {
-            dest.copy_from_slice(&word.to_le_bytes());
+        let (chunks, _) = out.as_chunks_mut::<4>();
+        for (word, dest) in cv.iter().zip(chunks) {
+            *dest = word.to_le_bytes();
         }
         out
     })

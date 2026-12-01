@@ -19,7 +19,6 @@ rust-version = "1.89.0"
 # Workspace crates
 milon_crypto = { path = "crates/crypto" }
 milon_keyless = { path = "crates/keyless" }
-milon_wallet = { path = "crates/wallet" }
 
 # Cryptography & hashing
 ark-bn254 = "0.5"
