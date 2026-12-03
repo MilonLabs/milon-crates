@@ -85,8 +85,19 @@ impl SecretKey {
 
     /// Generates an FN-DSA-512 key pair and returns its signing key.
     pub fn new_fn_dsa512() -> Self {
-        let (sign_key, _) = fn_dsa::keygen512();
-        Self::FnDsa512(sign_key)
+        Self::new_fn_dsa512_pair().0
+    }
+
+    /// Generates an FN-DSA-512 key pair and returns `(signing_key, verification_key)`.
+    pub fn new_fn_dsa512_pair() -> (Self, PublicKey) {
+        let (sign_key, vrfy_key) = fn_dsa::keygen512();
+        (Self::FnDsa512(sign_key), PublicKey::FN_DSA512(vrfy_key))
+    }
+
+    /// Deterministically generates an FN-DSA-512 key pair from a 32-byte seed.
+    pub fn new_fn_dsa512_pair_from_seed(seed: [u8; 32]) -> (Self, PublicKey) {
+        let (sign_key, vrfy_key) = fn_dsa::keygen512_from_seed(seed);
+        (Self::FnDsa512(sign_key), PublicKey::FN_DSA512(vrfy_key))
     }
 
     /// Parses 32 bytes as [`SecretKey::Classical`] or validates 1281 bytes as [`SecretKey::FnDsa512`].

@@ -6,12 +6,13 @@ use crate::{
     error::{Error, Result},
     serde_fixed_bytes::Bytes,
 };
+use core::num::NonZeroU32;
 use fn_dsa::{
     DOMAIN_NONE, FN_DSA_LOGN_512, HASH_ID_RAW, KeyPairGenerator, KeyPairGenerator512, SigningKey,
     SigningKey512, VerifyingKey, VerifyingKey512, sign_key_size, signature_size, vrfy_key_size,
 };
-use rand_core::OsRng;
-use zeroize::{Zeroize, ZeroizeOnDrop};
+use rand_core::{CryptoRng, Error as RngError, OsRng, RngCore};
+use zeroize::{Zeroize, ZeroizeOnDrop, Zeroizing};
 
 /// Length of an encoded FN-DSA-512 verification key in bytes.
 pub const FN_DSA512_VRFY_KEY_LEN: usize = vrfy_key_size(FN_DSA_LOGN_512);
@@ -42,6 +43,47 @@ impl std::fmt::Debug for SecretKeyBytesFnDsa512 {
 /// Generates an FN-DSA-512 key pair in `(signing_key, verification_key)` order.
 pub fn keygen512() -> (SecretKeyBytesFnDsa512, PublicKeyBytesFnDsa512) {
     keygen512_with_rng(&mut OsRng)
+}
+
+/// FN-DSA v1 key generation consumes a single 32-byte seed.
+struct SeedRng(Option<Zeroizing<[u8; 32]>>);
+
+impl RngCore for SeedRng {
+    fn next_u32(&mut self) -> u32 {
+        let mut buf = [0u8; 4];
+        self.fill_bytes(&mut buf);
+        u32::from_le_bytes(buf)
+    }
+
+    fn next_u64(&mut self) -> u64 {
+        let mut buf = [0u8; 8];
+        self.fill_bytes(&mut buf);
+        u64::from_le_bytes(buf)
+    }
+
+    fn fill_bytes(&mut self, dest: &mut [u8]) {
+        self.try_fill_bytes(dest)
+            .expect("FN-DSA v1 keygen must request a single 32-byte seed");
+    }
+
+    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> core::result::Result<(), RngError> {
+        const INVALID_REQUEST: NonZeroU32 = NonZeroU32::new(RngError::CUSTOM_START).unwrap();
+        let output =
+            <&mut [u8; 32]>::try_from(dest).map_err(|_| RngError::from(INVALID_REQUEST))?;
+        let seed = self
+            .0
+            .take()
+            .ok_or_else(|| RngError::from(INVALID_REQUEST))?;
+        output.copy_from_slice(&*seed);
+        Ok(())
+    }
+}
+
+impl CryptoRng for SeedRng {}
+
+/// Deterministically generates an FN-DSA-512 key pair from a 32-byte seed.
+pub fn keygen512_from_seed(seed: [u8; 32]) -> (SecretKeyBytesFnDsa512, PublicKeyBytesFnDsa512) {
+    keygen512_with_rng(&mut SeedRng(Some(Zeroizing::new(seed))))
 }
 
 /// Generate a key pair into its fixed-size buffers using the supplied cryptographic RNG.
@@ -91,6 +133,20 @@ mod tests {
         assert_eq!(format!("{key:?}"), "SecretKeyBytesFnDsa512([redacted])");
         key.zeroize();
         assert_eq!(key.as_ref(), &[0; FN_DSA512_SIGN_KEY_LEN]);
+    }
+
+    #[test]
+    fn keygen512_from_seed_is_deterministic_and_verifies() {
+        let (sk1, vk1) = keygen512_from_seed([7u8; 32]);
+        let (sk2, vk2) = keygen512_from_seed([7u8; 32]);
+        let (_, vk3) = keygen512_from_seed([8u8; 32]);
+        assert_eq!(sk1.as_ref(), sk2.as_ref());
+        assert_eq!(vk1.as_ref(), vk2.as_ref());
+        assert_ne!(vk1.as_ref(), vk3.as_ref());
+
+        let msg = b"deterministic fn-dsa512 test";
+        let sig = sign512(&sk1, msg).unwrap();
+        verify512(&vk1, &sig, msg).unwrap();
     }
 }
 

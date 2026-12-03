@@ -27,9 +27,9 @@ Add the crate(s) you need to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-milon_crypto = { git = "https://github.com/MilonLabs/milon-crates", tag = "v0.1.0" }
-milon_keyless = { git = "https://github.com/MilonLabs/milon-crates", tag = "v0.1.0" }
-milon_wallet = { git = "https://github.com/MilonLabs/milon-crates", tag = "v0.1.0" }
+milon_crypto = { git = "https://github.com/MilonLabs/milon-crates", tag = "v0.1.1" }
+milon_keyless = { git = "https://github.com/MilonLabs/milon-crates", tag = "v0.1.1" }
+milon_wallet = { git = "https://github.com/MilonLabs/milon-crates", tag = "v0.1.1" }
 ```
 
 ### Derive a Post-Quantum Wallet Account
